@@ -59,13 +59,8 @@ function M.setup(cfg)
         { description = "Color Picker in Fuzzel" }
     )
     hl.bind(
-        mainMod .. " + U",
-        hl.dsp.exec_cmd(home .. "/.config/hypr/scripts/buku-fuzzel-hypr.lua"),
-        { description = "Buku Web Bookmarks in Fuzzel" }
-    )
-    hl.bind(
         mainMod .. " + X",
-        hl.dsp.exec_cmd("noctalia msg panel-toggle session"),
+        hl.dsp.exec_cmd(home .. "/.config/hypr/scripts/powermenu-hypr-noctalia.lua"),
         { description = "PowerMenu in Fuzzel" }
     )
 
@@ -500,6 +495,10 @@ function M.setup(cfg)
             ["z"] = {
                 home .. "/.local/share/snippets/scripts/snip-to-fuzzel.fish",
                 "Snippets",
+            },
+            ["w"] = {
+                home .. "/.config/hypr/scripts/buku-fuzzel-hypr.lua",
+                "Buku Bookmarks",
             },
         }
 
