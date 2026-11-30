@@ -60,8 +60,8 @@ function M.setup(cfg)
     )
     hl.bind(
         mainMod .. " + X",
-        hl.dsp.exec_cmd(home .. "/.config/hypr/scripts/powermenu-hypr-noctalia.lua"),
-        { description = "PowerMenu in Fuzzel" }
+        hl.dsp.exec_cmd(ipc .. "panel-toggle session"),
+        { description = "PowerMenu in Noctalia" }
     )
 
     -- Noctalia Keybindings {{{1
