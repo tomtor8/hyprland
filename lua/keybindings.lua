@@ -44,7 +44,7 @@ function M.setup(cfg)
     hl.bind(
         mainMod .. " + Space",
         hl.dsp.exec_cmd(
-            home .. "/.config/hypr/scripts/hypr-commands-noctalia.lua"
+            home .. "/Projects/fish/other/win-manager-actions.fish"
         ),
         { description = "Hyprland Command Palette" }
     )
