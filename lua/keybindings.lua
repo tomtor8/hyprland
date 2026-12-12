@@ -55,7 +55,7 @@ function M.setup(cfg)
     -- )
     hl.bind(
         mainMod .. " + C",
-        hl.dsp.exec_cmd(home .. "/.config/hypr/scripts/color-picker-hypr.lua"),
+        hl.dsp.exec_cmd(ipc .. "color-pick"),
         { description = "Color Picker in Fuzzel" }
     )
     hl.bind(
