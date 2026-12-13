@@ -38,14 +38,12 @@ function M.setup(cfg)
     )
     hl.bind(
         mainMod .. " + W",
-        hl.dsp.exec_cmd(home .. "/.local/bin/zen"),
-        { description = "Zen Browser" }
+        hl.dsp.exec_cmd("/opt/vivaldi/vivaldi"),
+        { description = "Vivaldi Browser" }
     )
     hl.bind(
         mainMod .. " + Space",
-        hl.dsp.exec_cmd(
-            home .. "/Projects/fish/other/win-manager-actions.fish"
-        ),
+        hl.dsp.exec_cmd(home .. "/Projects/fish/other/win-manager-actions.fish"),
         { description = "Hyprland Command Palette" }
     )
     -- hl.bind(
@@ -270,8 +268,8 @@ function M.setup(cfg)
         mainMod .. " + bracketright",
         hl.dsp.layout("consume_or_expel next")
     )
-    hl.bind(mainMod .. " + comma", hl.dsp.layout("consume"))
-    hl.bind(mainMod .. " + period", hl.dsp.layout("expel"))
+    -- hl.bind(mainMod .. " + comma", hl.dsp.layout("consume"))
+    -- hl.bind(mainMod .. " + period", hl.dsp.layout("expel"))
     hl.bind(mainMod .. " + equal", hl.dsp.layout("colresize +0.1"))
     hl.bind(mainMod .. " + minus", hl.dsp.layout("colresize -0.1"))
     hl.bind(mainMod .. " + SHIFT + bracketleft", hl.dsp.layout("swapcol l"))
@@ -497,7 +495,7 @@ function M.setup(cfg)
                 "Snippets",
             },
             ["w"] = {
-                home .. "/.config/hypr/scripts/buku-fuzzel-hypr.lua",
+                home .. "/Projects/fish/other/buku-fuzzel.fish",
                 "Buku Bookmarks",
             },
         }
@@ -554,6 +552,79 @@ function M.setup(cfg)
         hl.bind("escape", hl.dsp.submap("reset"))
     end)
 
+    -- Noctalia Panels Submaps {{{1
+    hl.bind(mainMod .. " + comma", function()
+        -- hl.dispatch(
+        --     hl.dsp.exec_cmd(
+        --         [[notify-send -i dialog-information -t 5000 "Noctalia" "f - Fullscreen\nl - OCR Keep Lines\no - OCR No Lines\nr - Region"]]
+        --     )
+        -- )
+        hl.dispatch(hl.dsp.submap("noctalia"))
+    end, { description = "Noctalia Panels" })
+    -- automatically reset the submap using "reset" here
+    hl.define_submap("noctalia", "reset", function()
+        local t = {
+            -- key: keybind, value: screenshot command, description
+            ["comma"] = {
+                ipc .. "panel-toggle control-center",
+                "Control Center Panel",
+            },
+            ["period"] = {
+                ipc .. "settings-toggle",
+                "Noctalia Settings Panel",
+            },
+            ["p"] = {
+                ipc .. "panel-toggle wallpaper",
+                "Noctalia Wallpaper Panel",
+            },
+            ["m"] = {
+                ipc .. "panel-toggle control-center media",
+                "Noctalia Media Panel",
+            },
+            ["a"] = {
+                ipc .. "panel-toggle control-center audio",
+                "Noctalia Audio Panel",
+            },
+            ["s"] = {
+                ipc .. "panel-toggle control-center system",
+                "Noctalia System Panel",
+            },
+            ["c"] = {
+                ipc .. "panel-toggle control-center calendar",
+                "Noctalia Calendar Panel",
+            },
+            ["n"] = {
+                ipc .. "panel-toggle control-center notifications",
+                "Noctalia Notifications Panel",
+            },
+            ["t"] = {
+                ipc .. "panel-toggle control-center network",
+                "Noctalia Network Panel",
+            },
+            ["r"] = {
+                ipc .. "panel-toggle control-center power",
+                "Noctalia Power Panel",
+            },
+            ["b"] = {
+                ipc .. "panel-toggle control-center bluetooth",
+                "Noctalia Bluetooth Panel",
+            },
+            ["w"] = {
+                ipc .. "panel-toggle control-center weather",
+                "Noctalia Weather Panel",
+            },
+        }
+
+        for k, v in pairs(t) do
+            hl.bind(
+                k,
+                hl.dsp.exec_cmd(v[1]),
+                { repeating = false, description = v[2] }
+            )
+        end
+
+        hl.bind("escape", hl.dsp.submap("reset"))
+    end)
     -- Toggles Submaps {{{1
     hl.bind(mainMod .. " + T", function()
         hl.dispatch(
