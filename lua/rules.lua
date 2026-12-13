@@ -165,6 +165,18 @@ function M.setup(cfg)
         blur = false,
         blur_popups = false,
     })
+
+    hl.layer_rule({
+        name = "noctalia",
+        match = {
+            namespace = "^noctalia-(panel|attached-panel|window-switcher)$",
+        },
+        no_anim = true,
+        ignore_alpha = 0.5,
+        blur = false,
+        blur_popups = false,
+        dim_around = true,
+    })
 end
 
 return M
