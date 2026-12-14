@@ -11,7 +11,7 @@ function M.setup(cfg)
     local ipc = "noctalia msg "
     local mainMod = "SUPER" -- Sets "Windows" key as main modifier
 
-    -- Close Windows & Exit Hyprland {{{1
+    -- Miscellanenous {{{1
     hl.bind(
         mainMod .. " + Q",
         hl.dsp.window.close(),
@@ -24,6 +24,30 @@ function M.setup(cfg)
         ),
         { description = "Exit Hyprland Gracefully" }
     )
+
+    hl.bind("SUPER + tab", function()
+        local layouts = { "scrolling", "dwindle", "master", "monocle" }
+        local next_layout
+
+        local workspace = hl.get_active_special_workspace()
+            or hl.get_active_workspace()
+        if not workspace then
+            return
+        end
+
+        for i = 1, #layouts do
+            if layouts[i] == workspace.tiled_layout then
+                next_layout = layouts[i % #layouts + 1]
+                goto dispatch
+            end
+        end
+
+        ::dispatch::
+        hl.workspace_rule({
+            workspace = workspace.addressable_name,
+            layout = next_layout,
+        })
+    end)
 
     -- Apps & Scripts {{{1
     hl.bind(
@@ -367,12 +391,12 @@ function M.setup(cfg)
     -- )
     hl.bind(
         mainMod .. " + mouse_right",
-        hl.dsp.layout("move +col"),
+        hl.dsp.layout("swapcol r"),
         { repeating = false }
     )
     hl.bind(
         mainMod .. " + mouse_left",
-        hl.dsp.layout("move -col"),
+        hl.dsp.layout("swapcol l"),
         { repeating = false }
     )
 

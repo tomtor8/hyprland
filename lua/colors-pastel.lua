@@ -27,7 +27,7 @@ function M.setup(cfg)
                 text_color_inactive = "rgba(a6adc8ff)", -- Subtext0
                 col = {
                     active = "rgba(1e1e2eff)",          -- Base
-                    inactive = "rgba(181825ff)",        -- Mantle
+                    inactive = "rgba(181825cc)",        -- Mantle
                     locked_active = "rgba(1e1e2eff)",   -- Base
                     locked_inactive = "rgba(181825ff)", -- Mantle
                 },

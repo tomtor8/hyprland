@@ -85,83 +85,9 @@ hl.config({
     },
 })
 
-hl.gesture({
-    fingers = 4,
-    direction = "vertical",
-    action = "workspace",
-})
+--- Gestures {{{1
+require("lua.gestures").setup(cfg)
 
-hl.gesture({
-    fingers = 3,
-    direction = "right",
-    action = function()
-        hl.dispatch(hl.dsp.window.swap({ direction = "right" }))
-    end,
-})
-
-hl.gesture({
-    fingers = 3,
-    direction = "left",
-    action = function()
-        hl.dispatch(hl.dsp.window.swap({ direction = "left" }))
-    end,
-})
-
-hl.gesture({
-    fingers = 3,
-    direction = "up",
-    action = function()
-        hl.dispatch(hl.dsp.window.swap({ direction = "up" }))
-    end,
-})
-
-hl.gesture({
-    fingers = 3,
-    direction = "down",
-    action = function()
-        hl.dispatch(hl.dsp.window.swap({ direction = "down" }))
-    end,
-})
-
-hl.gesture({
-    -- 2..9
-    fingers = 4,
-    -- up|down|left|righ
-    direction = "left",
-    action = function()
-        hl.exec_cmd("noctalia msg bar-toggle")
-    end,
-})
-
-hl.gesture({
-    -- 2..9
-    fingers = 4,
-    -- up|down|left|righ
-    direction = "right",
-    action = function()
-        hl.exec_cmd("noctalia msg panel-toggle control-center")
-    end,
-})
-
-hl.gesture({
-    -- 2..9
-    fingers = 4,
-    -- up|down|left|righ
-    direction = "pinch",
-    action = function()
-        hl.dispatch(hl.dsp.window.float({ action = "toggle" }))
-    end,
-})
-
-hl.gesture({
-    -- 2..9
-    fingers = 3,
-    -- up|down|left|righ
-    direction = "pinch",
-    action = function()
-        hl.dispatch(hl.dsp.window.center())
-    end,
-})
 -- Keybindings {{{1
 require("lua.keybindings").setup(cfg)
 
