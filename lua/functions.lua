@@ -102,16 +102,4 @@ end
 --     master    = hl.dsp.layout("cyclenext"),
 -- }))
 
----Get workspace layout as string
----@return string|nil
-function M.get_layout()
-        local workspace = hl.get_active_special_workspace()
-            or hl.get_active_workspace()
-        if not workspace then
-            return
-        end
-
-        local layout = workspace.tiled_layout
-        return layout
-    end
 return M

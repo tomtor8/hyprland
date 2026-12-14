@@ -1,4 +1,4 @@
-local current_layout = require("lua.functions").get_layout
+local funs = require("lua.functions")
 local get_width_pixels = require("lua.functions").width_percents_to_pixels
 local get_height_pixels = require("lua.functions").height_percents_to_pixels
 local float_neat = require("lua.functions").float_and_resize
@@ -13,18 +13,12 @@ function M.setup(cfg)
         fingers = 3,
         direction = "right",
         action = function()
+            local l = funs.get_ws_props("layout")
             local win = hl.get_active_window()
             if not win then
                 return
             end
-            local l = current_layout()
-            local is_floating = win.floating
-            if is_floating then
-                -- 0.1 is 10% of monitor width
-                local w = get_width_pixels(0.1)
-                hl.dispatch(
-                    hl.dsp.window.move({ x = w, y = 0, relative = true })
-                )
+            if win.floating then
                 return
             end
             if l == "monocle" then
@@ -39,18 +33,12 @@ function M.setup(cfg)
         fingers = 3,
         direction = "left",
         action = function()
+            local l = funs.get_ws_props("layout")
             local win = hl.get_active_window()
             if not win then
                 return
             end
-            local l = current_layout()
-            local is_floating = win.floating
-            if is_floating then
-                -- 0.1 is 10% of monitor width
-                local w = get_width_pixels(0.1) * -1
-                hl.dispatch(
-                    hl.dsp.window.move({ x = w, y = 0, relative = true })
-                )
+            if win.floating then
                 return
             end
             if l == "monocle" then
@@ -66,16 +54,26 @@ function M.setup(cfg)
         direction = "right",
         mods = "ALT",
         action = function()
+            local l = funs.get_ws_props("layout")
             local win = hl.get_active_window()
             if not win then
                 return
             end
-            local l = current_layout()
             if win.floating then
+                -- 0.1 is 10% of monitor height
+                -- increase width of floating win
+                local w = get_width_pixels(0.1)
+                hl.dispatch(
+                    hl.dsp.window.resize({ x = w, y = 0, relative = true })
+                )
                 return
             end
+            -- scrolling: resize column increase by 10%
+            -- master: resize master increase by 5%
             if l == "scrolling" then
-                hl.dispatch(hl.dsp.layout("swapcol r"))
+                hl.dispatch(hl.dsp.layout("colresize +0.1"))
+            elseif l == "master" then
+                hl.dispatch(hl.dsp.layout("mfact +0.05"))
             else
                 return
             end
@@ -91,12 +89,65 @@ function M.setup(cfg)
             if not win then
                 return
             end
-            local l = current_layout()
+            local l = funs.get_ws_props("layout")
+            if win.floating then
+                -- 0.1 is 10% of monitor height
+                -- decrease width of floating win
+                local w = get_width_pixels(0.1) * -1
+                hl.dispatch(
+                    hl.dsp.window.resize({ x = w, y = 0, relative = true })
+                )
+                return
+            end
+            -- scrolling: resize column decrease by 10%
+            -- master: resize master decrease by 5%
+            if l == "scrolling" then
+                hl.dispatch(hl.dsp.layout("colresize -0.1"))
+            elseif l == "master" then
+                hl.dispatch(hl.dsp.layout("mfact -0.05"))
+            else
+                return
+            end
+        end,
+    })
+
+    -- scrolling: swap column to left
+    hl.gesture({
+        fingers = 3,
+        direction = "left",
+        mods = "SHIFT",
+        action = function()
+            local win = hl.get_active_window()
+            if not win then
+                return
+            end
+            local l = funs.get_ws_props("layout")
             if win.floating then
                 return
             end
             if l == "scrolling" then
                 hl.dispatch(hl.dsp.layout("swapcol l"))
+            else
+                return
+            end
+        end,
+    })
+    -- scrolling: swap column to right
+    hl.gesture({
+        fingers = 3,
+        direction = "right",
+        mods = "SHIFT",
+        action = function()
+            local win = hl.get_active_window()
+            if not win then
+                return
+            end
+            local l = funs.get_ws_props("layout")
+            if win.floating then
+                return
+            end
+            if l == "scrolling" then
+                hl.dispatch(hl.dsp.layout("swapcol r"))
             else
                 return
             end
@@ -113,14 +164,56 @@ function M.setup(cfg)
             end
             if win.floating then
                 -- 0.1 is 10% of monitor height
-                local h = get_height_pixels(0.1) * -1
+                local w = get_width_pixels(0.1)
+                local h = get_height_pixels(0.1)
                 hl.dispatch(
-                    hl.dsp.window.move({ x = 0, y = h, relative = true })
+                    hl.dsp.window.resize({ x = w, y = h, relative = true })
                 )
-                return
             else
                 hl.dispatch(hl.dsp.window.swap({ direction = "up" }))
             end
+        end,
+    })
+
+    hl.gesture({
+        fingers = 3,
+        direction = "up",
+        mods = "ALT",
+        action = function()
+            local win = hl.get_active_window()
+            if not win then
+                return
+            end
+            local l = funs.get_ws_props("layout")
+            if win.floating then
+                -- 0.1 is 10% of monitor height
+                -- decrease width of floating win
+                local h = get_height_pixels(0.1)
+                hl.dispatch(
+                    hl.dsp.window.resize({ x = 0, y = h, relative = true })
+                )
+                return
+            end
+            if l == "scrolling" then
+                return
+            else
+                return
+            end
+        end,
+    })
+
+    -- move window one workspace up
+    hl.gesture({
+        fingers = 3,
+        direction = "up",
+        mods = "SHIFT",
+        action = function()
+            local win = hl.get_active_window()
+            if not win then
+                return
+            end
+
+            hl.dispatch(hl.dsp.window.move({ workspace = "-1" }))
         end,
     })
 
@@ -134,9 +227,10 @@ function M.setup(cfg)
             end
             if win.floating then
                 -- 0.1 is 10% of monitor height
-                local h = get_height_pixels(0.1)
+                local w = get_width_pixels(0.1) * -1
+                local h = get_height_pixels(0.1) * -1
                 hl.dispatch(
-                    hl.dsp.window.move({ x = 0, y = h, relative = true })
+                    hl.dsp.window.resize({ x = w, y = h, relative = true })
                 )
                 return
             else
@@ -145,6 +239,47 @@ function M.setup(cfg)
         end,
     })
 
+    hl.gesture({
+        fingers = 3,
+        direction = "down",
+        mods = "ALT",
+        action = function()
+            local win = hl.get_active_window()
+            if not win then
+                return
+            end
+            local l = funs.get_ws_props("layout")
+            if win.floating then
+                -- 0.1 is 10% of monitor height
+                -- decrease width of floating win
+                local h = get_height_pixels(0.1) * -1
+                hl.dispatch(
+                    hl.dsp.window.resize({ x = 0, y = h, relative = true })
+                )
+                return
+            end
+            if l == "scrolling" then
+                return
+            else
+                return
+            end
+        end,
+    })
+
+    -- move window one workspace down
+    hl.gesture({
+        fingers = 3,
+        direction = "down",
+        mods = "SHIFT",
+        action = function()
+            local win = hl.get_active_window()
+            if not win then
+                return
+            end
+
+            hl.dispatch(hl.dsp.window.move({ workspace = "+1" }))
+        end,
+    })
     -- pinch to center column in scrolling
     hl.gesture({
         fingers = 3,
@@ -154,7 +289,7 @@ function M.setup(cfg)
             if not win then
                 return
             end
-            local l = current_layout()
+            local l = funs.get_ws_props("layout")
             if win.floating then
                 hl.dispatch(hl.dsp.window.center())
                 return
@@ -179,7 +314,7 @@ function M.setup(cfg)
             if not win then
                 return
             end
-            local l = current_layout()
+            local l = funs.get_ws_props("layout")
             if win.floating then
                 return
             end
@@ -201,7 +336,7 @@ function M.setup(cfg)
         fingers = 4,
         direction = "right",
         action = function()
-            local l = current_layout()
+            local l = funs.get_ws_props("layout")
             local win = hl.get_active_window()
             if not win then
                 if l == "scrolling" then

@@ -7,7 +7,7 @@ function M.setup(cfg)
 
     local home = os.getenv("HOME")
     local terminal = "kitty"
-    local fileManager = home .. "/.local/bin/strata"
+    local fileManager = "luciole"
     local ipc = "noctalia msg "
     local mainMod = "SUPER" -- Sets "Windows" key as main modifier
 
@@ -25,7 +25,7 @@ function M.setup(cfg)
         { description = "Exit Hyprland Gracefully" }
     )
 
-    hl.bind("SUPER + tab", function()
+    hl.bind("SUPER + TAB", function()
         local layouts = { "scrolling", "dwindle", "master", "monocle" }
         local next_layout
 
@@ -46,6 +46,14 @@ function M.setup(cfg)
         hl.workspace_rule({
             workspace = workspace.addressable_name,
             layout = next_layout,
+        })
+
+        hl.notification.create({
+            text = " " .. next_layout,
+            timeout = 3000,
+            icon = "info",
+            color = "#b4befe",
+            font_size = 20,
         })
     end)
 
@@ -133,6 +141,16 @@ function M.setup(cfg)
     --     hl.dsp.focus({ direction = "right" }),
     --     { description = "Focus Window Right" }
     -- )
+    hl.bind(
+        mainMod .. " + Left",
+        hl.dsp.focus({ direction = "left" }),
+        { description = "Focus Window Left" }
+    )
+    hl.bind(
+        mainMod .. " + Right",
+        hl.dsp.focus({ direction = "right" }),
+        { description = "Focus Window Right" }
+    )
     hl.bind(
         mainMod .. " + K",
         hl.dsp.focus({ direction = "up" }),
