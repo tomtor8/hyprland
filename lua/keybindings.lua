@@ -131,26 +131,28 @@ function M.setup(cfg)
     -- end)
 
     -- Focus Windows, {{{1
-    -- hl.bind(
-    --     mainMod .. " + H",
-    --     hl.dsp.focus({ direction = "left" }),
-    --     { description = "Focus Window Left" }
-    -- )
-    -- hl.bind(
-    --     mainMod .. " + L",
-    --     hl.dsp.focus({ direction = "right" }),
-    --     { description = "Focus Window Right" }
-    -- )
-    hl.bind(
-        mainMod .. " + Left",
-        hl.dsp.focus({ direction = "left" }),
-        { description = "Focus Window Left" }
-    )
-    hl.bind(
-        mainMod .. " + Right",
-        hl.dsp.focus({ direction = "right" }),
-        { description = "Focus Window Right" }
-    )
+    hl.bind(mainMod .. " + Left", function()
+        local l = funs.get_ws_props("layout")
+        if l == "monocle" then
+            hl.dispatch(hl.dsp.layout("cycleprev"))
+        elseif l == "scrolling" then
+            hl.dispatch(hl.dsp.layout("focus l"))
+        else
+            hl.dispatch(hl.dsp.focus({ direction = "left" }))
+        end
+    end)
+
+    hl.bind(mainMod .. " + Right", function()
+        local l = funs.get_ws_props("layout")
+        if l == "monocle" then
+            hl.dispatch(hl.dsp.layout("cyclenext"))
+        elseif l == "scrolling" then
+            hl.dispatch(hl.dsp.layout("focus r"))
+        else
+            hl.dispatch(hl.dsp.focus({ direction = "right" }))
+        end
+    end)
+
     hl.bind(
         mainMod .. " + K",
         hl.dsp.focus({ direction = "up" }),
@@ -696,7 +698,17 @@ function M.setup(cfg)
         )
         hl.bind(
             "f",
-            hl.dsp.window.float({ action = "toggle" }),
+            function()
+                local win = hl.get_active_window()
+                if not win then
+                    return
+                end
+                if win.floating then
+                    hl.dispatch(hl.dsp.window.float({ action = "off" }))
+                else
+                    funs.float_and_resize(0.5, 0.6)
+                end
+            end,
             { description = "Float Window" }
         )
         hl.bind("g", hl.dsp.group.toggle(), { description = "Toggle Group" })

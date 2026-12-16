@@ -1,7 +1,6 @@
 local funs = require("lua.functions")
 local get_width_pixels = require("lua.functions").width_percents_to_pixels
 local get_height_pixels = require("lua.functions").height_percents_to_pixels
-local float_neat = require("lua.functions").float_and_resize
 local M = {}
 
 function M.setup(cfg)
@@ -372,7 +371,7 @@ function M.setup(cfg)
             if win.floating then
                 hl.dispatch(hl.dsp.window.float({ action = "off" }))
             else
-                float_neat(0.5, 0.6)
+                funs.float_and_resize(0.5, 0.6)
             end
         end,
     })
