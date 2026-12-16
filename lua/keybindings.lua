@@ -162,17 +162,23 @@ function M.setup(cfg)
         { description = "Focus Window Down" }
     )
 
-    hl.bind("SUPER + H", function()
-        if funs.get_ws_props("layout") == "monocle" then
+    hl.bind(mainMod .. " + H", function()
+        local l = funs.get_ws_props("layout")
+        if l == "monocle" then
             hl.dispatch(hl.dsp.layout("cycleprev"))
+        elseif l == "scrolling" then
+            hl.dispatch(hl.dsp.layout("focus l"))
         else
             hl.dispatch(hl.dsp.focus({ direction = "left" }))
         end
     end)
 
-    hl.bind("SUPER + L", function()
-        if funs.get_ws_props("layout") == "monocle" then
+    hl.bind(mainMod .. " + L", function()
+        local l = funs.get_ws_props("layout")
+        if l == "monocle" then
             hl.dispatch(hl.dsp.layout("cyclenext"))
+        elseif l == "scrolling" then
+            hl.dispatch(hl.dsp.layout("focus r"))
         else
             hl.dispatch(hl.dsp.focus({ direction = "right" }))
         end

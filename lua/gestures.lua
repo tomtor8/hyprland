@@ -321,7 +321,7 @@ function M.setup(cfg)
             if l == "dwindle" then
                 hl.dispatch(hl.dsp.layout("rotatesplit -90"))
             elseif l == "scrolling" then
-                hl.dispatch(hl.dsp.layout("move -col"))
+                hl.dispatch(hl.dsp.layout("focus l"))
             elseif l == "master" then
                 hl.dispatch(hl.dsp.layout("orientationprev"))
             elseif l == "monocle" then
@@ -350,7 +350,7 @@ function M.setup(cfg)
             if l == "dwindle" then
                 hl.dispatch(hl.dsp.layout("rotatesplit 90"))
             elseif l == "scrolling" then
-                hl.dispatch(hl.dsp.layout("move +col"))
+                hl.dispatch(hl.dsp.layout("focus r"))
             elseif l == "master" then
                 hl.dispatch(hl.dsp.layout("orientationnext"))
             elseif l == "monocle" then
