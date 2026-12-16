@@ -57,6 +57,14 @@ function M.setup(cfg)
     })
 
     -- Application rules {{{2
+    -- single visible window without borders except scratchpad
+    hl.window_rule({
+        match = {
+            workspace = "w[v1] s[false]",
+        },
+        border_size = 0
+    })
+
     hl.window_rule({
         match = {
             class = "^(dev.noctalia.Noctalia)$",
