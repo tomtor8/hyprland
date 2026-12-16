@@ -201,8 +201,8 @@ function M.setup(cfg)
         for k, v in pairs(t) do
             hl.bind(k, function()
                 hl.workspace_rule({
-                    -- get active workspace id
-                    workspace = funs.get_ws_props("id") or "",
+                    -- get active workspace name
+                    workspace = tostring(hl.get_active_workspace().name),
                     layout = v[1],
                     { repeating = false, description = v[2] },
                 })
