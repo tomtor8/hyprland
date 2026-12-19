@@ -18,10 +18,10 @@ function M.setup(cfg)
             -- Change transparency of focused and unfocused windows
             active_opacity = 1.0,
             inactive_opacity = 1.0,
-            dim_around = 0.8,
+            dim_around = 0.6,
             dim_inactive = false,
             dim_strength = 0.4,
-            dim_special = 0.8,
+            dim_special = 0.6,
             shadow = {
                 enabled = true,
                 range = 25,
