@@ -78,11 +78,6 @@ function M.setup(cfg)
         hl.dsp.exec_cmd(home .. "/Projects/fish/other/win-manager-actions.fish"),
         { description = "Hyprland Command Palette" }
     )
-    -- hl.bind(
-    --     "CTRL + Space",
-    --     hl.dsp.exec_cmd("fsearch"),
-    --     { description = "File and Folder Search" }
-    -- )
     hl.bind(
         mainMod .. " + C",
         hl.dsp.exec_cmd(ipc .. "color-pick"),
@@ -99,11 +94,6 @@ function M.setup(cfg)
         "ALT + Space",
         hl.dsp.exec_cmd(ipc .. "panel-toggle launcher"),
         { description = "Noctalia Launcher" }
-    )
-    hl.bind(
-        "CTRL + Space",
-        hl.dsp.exec_cmd(ipc .. "panel-toggle nightwatch75/file-search:panel"),
-        { description = "File Search in Noctalia" }
     )
     hl.bind(
         mainMod .. " + V",
