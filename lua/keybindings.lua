@@ -553,11 +553,11 @@ function M.setup(cfg)
     end)
     -- Screenshot Submaps {{{1
     hl.bind(mainMod .. " + S", function()
-        hl.dispatch(
-            hl.dsp.exec_cmd(
-                [[notify-send -i dialog-information -t 5000 "Screenshot" "f - Fullscreen\nl - OCR Keep Lines\no - OCR No Lines\nr - Region"]]
-            )
-        )
+        -- hl.dispatch(
+        --     hl.dsp.exec_cmd(
+        --         [[notify-send -i dialog-information -t 5000 "Screenshot" "f - Fullscreen\nl - OCR Keep Lines\no - OCR No Lines\nr - Region"]]
+        --     )
+        -- )
         hl.dispatch(hl.dsp.submap("screenshots"))
     end, { description = "Screenshots" })
     -- automatically reset the submap using "reset" here
@@ -667,11 +667,11 @@ function M.setup(cfg)
     end)
     -- Toggles Submaps {{{1
     hl.bind(mainMod .. " + T", function()
-        hl.dispatch(
-            hl.dsp.exec_cmd(
-                [[notify-send -i dialog-information -t 5000 "Toggles" "b - Status Bar\nd - Dwindle Togglesplit\nf - Float\ng - Group\nl - Group Lock\nm - Maximize\np - Pseudotile\ns - fullscreen"]]
-            )
-        )
+        -- hl.dispatch(
+        --     hl.dsp.exec_cmd(
+        --         [[notify-send -i dialog-information -t 5000 "Toggles" "b - Status Bar\nd - Dwindle Togglesplit\nf - Float\nt - Tabs\nl - Tabs Lock\nm - Maximize\np - Pseudotile\ns - fullscreen"]]
+        --     )
+        -- )
         hl.dispatch(hl.dsp.submap("toggles"))
     end, { description = "Various Toggles" })
 
@@ -701,11 +701,11 @@ function M.setup(cfg)
             end,
             { description = "Float Window" }
         )
-        hl.bind("g", hl.dsp.group.toggle(), { description = "Toggle Group" })
+        hl.bind("t", hl.dsp.group.toggle(), { description = "Toggle Tabs" })
         hl.bind(
             "l",
             hl.dsp.group.lock({ action = "toggle" }),
-            { description = "Group Lock" }
+            { description = "Tabs Lock" }
         )
         hl.bind(
             "b",

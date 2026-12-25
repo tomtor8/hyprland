@@ -1,7 +1,7 @@
-# create ~/.config/hypr/local-settings.lua
+# create ~/.config/hypr/lua/local-settings.lua
 # return {
 #   -- just an example
-#   theme = "ayu-dark"
+#   theme = "ayu" -- or pine-rose or pastel
 # }
 # on each machine use your local theme or settings
 lua/local-settings.lua
