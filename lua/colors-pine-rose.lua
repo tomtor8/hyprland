@@ -6,7 +6,7 @@ function M.setup(cfg)
     hl.config({
         general = {
             col = {
-                active_border = "rgba(9ccfd8cc)",
+                active_border = "rgba(908caaff)",
                 inactive_border = "rgba(26233add)", -- Overlay
             },
         },
@@ -17,7 +17,7 @@ function M.setup(cfg)
         },
         group = {
             col = {
-                border_active = "rgba(9ccfd8cc)",
+                border_active = "rgba(908caaff)",
                 border_inactive = "rgba(26233add)", -- Overlay
                 border_locked_active = "rgba(ebbcbaaa)", -- Rose
                 border_locked_inactive = "rgba(f6c177aa)", -- Gold
