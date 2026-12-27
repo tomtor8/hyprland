@@ -92,8 +92,8 @@ function M.setup(cfg)
     -- Noctalia Keybindings {{{1
     hl.bind(
         "ALT + Space",
-        hl.dsp.exec_cmd(ipc .. "panel-toggle launcher"),
-        { description = "Noctalia Launcher" }
+        hl.dsp.exec_cmd("fuzzel --hide-prompt"),
+        { description = "Fuzzel Launcher" }
     )
     hl.bind(
         mainMod .. " + V",
