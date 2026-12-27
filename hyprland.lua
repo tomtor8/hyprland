@@ -2,12 +2,29 @@
 local cfg = require("lua.config")
 
 -- Monitors {{{1
+-- hyprctl monitors, find description: LG....
 hl.monitor({
-    output = "",
+    output = "desc:LG Electronics LG Ultra HD 0x0000864D",
     mode = "preferred",
     position = "auto",
-    scale = cfg.scale,
+    scale = cfg.lg_scale,
 })
+
+-- HP16 scale
+-- hl.monitor({
+--     output = "desc:",
+--     mode = "preferred",
+--     position = "auto",
+--     scale = cfg.hp16_scale,
+-- })
+
+-- HP13 scale
+-- hl.monitor({
+--     output = "desc:",
+--     mode = "preferred",
+--     position = "auto",
+--     scale = cfg.hp13_scale,
+-- })
 
 -- Autostart {{{1
 hl.on("hyprland.start", function()

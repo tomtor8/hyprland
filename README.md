@@ -32,3 +32,21 @@ return {
     theme = "pine-rose"
 }
 ```
+
+**Another complete local settings example:**
+
+```lua
+return {
+    blur_global = false,
+    -- scrolling, master, monocle, dwindle, lua:grid, lua:manual
+    -- lua:cen_master_cols
+    layout_global = "master",
+    lg_scale = 1.5, -- LG monitor scale
+    hp13_scale = 1.2, -- HP13 built-in display scale
+    theme = "pastel",
+    gaps_inner = 5,
+    gaps_outer = 10,
+    corner_radius = 0,
+    terminal = "foot",
+}
+```

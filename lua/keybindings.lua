@@ -6,7 +6,7 @@ function M.setup(cfg)
     -- e.g. cfg.scale
 
     local home = os.getenv("HOME")
-    local terminal = "kitty"
+    local terminal = cfg.terminal
     local fileManager = "luciole"
     local ipc = "noctalia msg "
     local mainMod = "SUPER" -- Sets "Windows" key as main modifier

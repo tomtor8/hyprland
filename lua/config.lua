@@ -2,12 +2,15 @@
 -- Default settings
 local M = {
     corner_radius = 6,
-    scale = 1.5,
+    lg_scale = 1.5,
+    hp13_scale = 1.0,
+    hp16_scale = 1.0,
     theme = "pastel",
     gaps_inner = 5,
     gaps_outer = 10,
     blur_global = false,
     layout_global = "dwindle",
+    terminal = "foot",
 }
 
 -- Load optional local overrides
