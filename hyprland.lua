@@ -11,20 +11,20 @@ hl.monitor({
 })
 
 -- HP16 scale
--- hl.monitor({
---     output = "desc:",
---     mode = "preferred",
---     position = "auto",
---     scale = cfg.hp16_scale,
--- })
+hl.monitor({
+    output = "desc:AU Optronics 0xDD95",
+    mode = "preferred",
+    position = "auto",
+    scale = cfg.hp16_scale,
+})
 
 -- HP13 scale
--- hl.monitor({
---     output = "desc:",
---     mode = "preferred",
---     position = "auto",
---     scale = cfg.hp13_scale,
--- })
+hl.monitor({
+    output = "desc:AU Optronics 0x422D",
+    mode = "preferred",
+    position = "auto",
+    scale = cfg.hp13_scale,
+})
 
 -- Autostart {{{1
 hl.on("hyprland.start", function()

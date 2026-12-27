@@ -2,9 +2,9 @@
 -- Default settings
 local M = {
     corner_radius = 6,
-    lg_scale = 1.5,
-    hp13_scale = 1.0,
-    hp16_scale = 1.0,
+    lg_scale = 1.0,
+    hp13_scale = 1.3333334,
+    hp16_scale = 1.3333334,
     theme = "pastel",
     gaps_inner = 5,
     gaps_outer = 10,
