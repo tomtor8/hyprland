@@ -75,19 +75,10 @@ function M.setup(cfg)
 
     hl.window_rule({
         match = {
-            class = "^(io.github.cboxdoerfer.FSearch|foot-snip|yazi)$",
+            class = "^(foot-snip|yazi)$",
         },
         float = true,
         size = { "(monitor_w * 0.5)", "(monitor_h * 0.6)" },
-    })
-
-    hl.window_rule({
-        match = {
-            class = "zen",
-            initial_title = "About Zen Browser",
-        },
-        float = true,
-        size = { "(monitor_w * 0.3)", "(monitor_h * 0.3)" },
     })
 
     hl.window_rule({

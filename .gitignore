@@ -6,3 +6,6 @@
 # on each machine use your local theme or settings
 lua/local-settings.lua
 local-settings.lua
+# anything beginning with test- is ignored
+# including dirs, everything in those dirs is ignored too
+test-*

@@ -303,17 +303,166 @@ function M.setup(cfg)
     )
 
     -- Scrolling Layout Binds {{{1
-    hl.bind(mainMod .. " + bracketleft", hl.dsp.layout("consume_or_expel prev"))
-    hl.bind(
-        mainMod .. " + bracketright",
-        hl.dsp.layout("consume_or_expel next")
-    )
-    -- hl.bind(mainMod .. " + comma", hl.dsp.layout("consume"))
-    -- hl.bind(mainMod .. " + period", hl.dsp.layout("expel"))
-    hl.bind(mainMod .. " + equal", hl.dsp.layout("colresize +0.1"))
-    hl.bind(mainMod .. " + minus", hl.dsp.layout("colresize -0.1"))
-    hl.bind(mainMod .. " + SHIFT + bracketleft", hl.dsp.layout("swapcol l"))
-    hl.bind(mainMod .. " + SHIFT + bracketright", hl.dsp.layout("swapcol r"))
+
+    hl.bind(mainMod .. " + SHIFT + C", function()
+        local win = hl.get_active_window()
+        if not win then
+            return
+        end
+        local l = funs.get_ws_props("layout")
+        if win.floating then
+            hl.dispatch(hl.dsp.window.center())
+            return
+        end
+        if l == "scrolling" then
+            hl.dispatch(hl.dsp.layout("center"))
+        elseif l == "master" then
+            hl.dispatch(hl.dsp.layout("orientationcenter"))
+        else
+            return
+        end
+    end)
+    hl.bind(mainMod .. " + equal", function()
+        local l = funs.get_ws_props("layout")
+        local win = hl.get_active_window()
+        if not win then
+            return
+        end
+        if win.floating then
+            -- 0.1 is 10% of monitor width
+            -- increase size of floating win
+            local w = funs.width_percents_to_pixels(0.1)
+            local h = funs.height_percents_to_pixels(0.1)
+            hl.dispatch(hl.dsp.window.resize({ x = w, y = h, relative = true }))
+            return
+        end
+        if l == "scrolling" then
+            hl.dispatch(hl.dsp.layout("colresize +0.1"))
+        elseif l == "master" then
+            -- increase the master width by 10%
+            hl.dispatch(hl.dsp.layout("mfact +0.05"))
+        else
+            return
+        end
+    end)
+
+    hl.bind(mainMod .. " + minus", function()
+        local l = funs.get_ws_props("layout")
+        local win = hl.get_active_window()
+        if not win then
+            return
+        end
+        if win.floating then
+            -- 0.1 is 10% of monitor width
+            -- decrease size of floating win
+            local w = funs.width_percents_to_pixels(0.1) * -1
+            local h = funs.height_percents_to_pixels(0.1) * -1
+            hl.dispatch(hl.dsp.window.resize({ x = w, y = h, relative = true }))
+            return
+        end
+        if l == "scrolling" then
+            hl.dispatch(hl.dsp.layout("colresize -0.1"))
+        elseif l == "master" then
+            -- increase the master width by 10%
+            hl.dispatch(hl.dsp.layout("mfact -0.05"))
+        else
+            return
+        end
+    end)
+
+    hl.bind(mainMod .. " + bracketright", function()
+        local l = funs.get_ws_props("layout")
+        local win = hl.get_active_window()
+        if not win then
+            return
+        end
+        if win.floating then
+            -- 0.1 is 10% of monitor width
+            -- increase width of floating win
+            local w = funs.width_percents_to_pixels(0.1)
+            hl.dispatch(hl.dsp.window.resize({ x = w, y = 0, relative = true }))
+            return
+        end
+        if l == "scrolling" then
+            hl.dispatch(hl.dsp.layout("consume_or_expel next"))
+        elseif l == "master" then
+            -- cycle the master orientations
+            hl.dispatch(hl.dsp.layout("orientationnext"))
+        elseif l == "monocle" then
+            hl.dispatch(hl.dsp.layout("cyclenext"))
+        elseif l == "dwindle" then
+            hl.dispatch(hl.dsp.layout("rotatesplit 90"))
+        else
+            return
+        end
+    end)
+
+    hl.bind(mainMod .. " + bracketleft", function()
+        local l = funs.get_ws_props("layout")
+        local win = hl.get_active_window()
+        if not win then
+            return
+        end
+        if win.floating then
+            -- 0.1 is 10% of monitor width
+            -- decrease width of floating win
+            local w = funs.width_percents_to_pixels(0.1) * -1
+            hl.dispatch(hl.dsp.window.resize({ x = w, y = 0, relative = true }))
+            return
+        end
+        if l == "scrolling" then
+            hl.dispatch(hl.dsp.layout("consume_or_expel prev"))
+        elseif l == "master" then
+            -- cycle the master orientations
+            hl.dispatch(hl.dsp.layout("orientationprev"))
+        elseif l == "monocle" then
+            hl.dispatch(hl.dsp.layout("cycleprev"))
+        elseif l == "dwindle" then
+            hl.dispatch(hl.dsp.layout("rotatesplit -90"))
+        else
+            return
+        end
+    end)
+
+    hl.bind(mainMod .. " + SHIFT + bracketright", function()
+        local l = funs.get_ws_props("layout")
+        local win = hl.get_active_window()
+        if not win then
+            return
+        end
+        if win.floating then
+            -- 0.1 is 10% of monitor width
+            -- increase size of floating win
+            local h = funs.height_percents_to_pixels(0.1)
+            hl.dispatch(hl.dsp.window.resize({ x = 0, y = h, relative = true }))
+            return
+        end
+        if l == "scrolling" then
+            hl.dispatch(hl.dsp.layout("swapcol r"))
+        else
+            return
+        end
+    end)
+
+    hl.bind(mainMod .. " + SHIFT + bracketleft", function()
+        local l = funs.get_ws_props("layout")
+        local win = hl.get_active_window()
+        if not win then
+            return
+        end
+        if win.floating then
+            -- 0.1 is 10% of monitor width
+            -- increase size of floating win
+            local h = funs.height_percents_to_pixels(0.1) * -1
+            hl.dispatch(hl.dsp.window.resize({ x = 0, y = h, relative = true }))
+            return
+        end
+        if l == "scrolling" then
+            hl.dispatch(hl.dsp.layout("swapcol l"))
+        else
+            return
+        end
+    end)
 
     -- Scratchpads: Special Workspaces {{{1
 
@@ -686,21 +835,17 @@ function M.setup(cfg)
             hl.dsp.window.fullscreen({ action = "toggle", mode = "fullscreen" }),
             { repeating = false, description = "Fullscreen Window" }
         )
-        hl.bind(
-            "f",
-            function()
-                local win = hl.get_active_window()
-                if not win then
-                    return
-                end
-                if win.floating then
-                    hl.dispatch(hl.dsp.window.float({ action = "off" }))
-                else
-                    funs.float_and_resize(0.5, 0.6)
-                end
-            end,
-            { description = "Float Window" }
-        )
+        hl.bind("f", function()
+            local win = hl.get_active_window()
+            if not win then
+                return
+            end
+            if win.floating then
+                hl.dispatch(hl.dsp.window.float({ action = "off" }))
+            else
+                funs.float_and_resize(0.5, 0.6)
+            end
+        end, { description = "Float Window" })
         hl.bind("t", hl.dsp.group.toggle(), { description = "Toggle Tabs" })
         hl.bind(
             "l",
