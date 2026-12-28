@@ -60,9 +60,16 @@ function M.setup(cfg)
     -- single visible window without borders except scratchpad
     hl.window_rule({
         match = {
-            workspace = "w[v1] s[false]",
+            workspace = "w[tv1] s[false]",
         },
         border_size = 0
+    })
+
+    hl.window_rule({
+        match = {
+            class = "^vivaldi-stable$",
+        },
+        scrolling_width = 0.66
     })
 
     hl.window_rule({

@@ -714,6 +714,7 @@ function M.setup(cfg)
         local t = {
             -- key: keybind, value: screenshot command, description
             ["r"] = { "noctalia msg screenshot-region", "Screenshot Region" },
+            ["a"] = { "noctalia msg screenshot-annotate", "Screenshot Annotate" },
             ["f"] = {
                 "noctalia msg screenshot-fullscreen",
                 "Screenshot Fullscreen",
