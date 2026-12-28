@@ -7,8 +7,8 @@ function M.setup(cfg)
         general = {
             col = {
                 -- Accent orange for active border; subtle ui line for inactive
-                active_border = "rgba(e6b450cc)",
-                inactive_border = "rgba(3e4b59ff)",
+                active_border = "rgba(8a9199ff)",
+                inactive_border = "rgba(3e4b59aa)",
             },
         },
         decoration = {
@@ -18,8 +18,8 @@ function M.setup(cfg)
         },
         group = {
             col = {
-                border_active = "rgba(e6b450cc)",          -- Active unlocked border (Yellow/Gold)
-                border_inactive = "rgba(3e4b59ff)",        -- Inactive border (Dark UI)
+                border_active = "rgba(8a9199ff)",          -- Active unlocked border (Yellow/Gold)
+                border_inactive = "rgba(3e4b59aa)",        -- Inactive border (Dark UI)
                 border_locked_active = "rgba(36a3d9b3)",   -- Active locked border (Blue)
                 border_locked_inactive = "rgba(f29668b3)", -- Inactive locked border (Orange/Coral)
             },
