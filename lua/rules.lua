@@ -60,7 +60,7 @@ function M.setup(cfg)
     -- single visible window without borders except scratchpad
     hl.window_rule({
         match = {
-            workspace = "w[tv1] s[false]",
+            workspace = "w[v1] s[false]",
         },
         border_size = 0
     })
